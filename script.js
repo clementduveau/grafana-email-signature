@@ -71,9 +71,24 @@ document.addEventListener('DOMContentLoaded', () => {
     copyBtn.addEventListener('click', () => {
         const signatureContent = document.getElementById('signature-content');
 
-        // Create a range and selection
+        // Clone the node to modify URLs without affecting the display
+        const clone = signatureContent.cloneNode(true);
+
+        // Convert relative URLs to absolute URLs
+        clone.querySelectorAll('img').forEach(img => {
+            img.src = img.src; // Browser resolves this to absolute URL
+        });
+        clone.querySelectorAll('a').forEach(a => {
+            a.href = a.href; // Browser resolves this to absolute URL
+        });
+
+        // We need to append the clone to the document to select it
+        clone.style.position = 'absolute';
+        clone.style.left = '-9999px';
+        document.body.appendChild(clone);
+
         const range = document.createRange();
-        range.selectNode(signatureContent);
+        range.selectNode(clone);
 
         const selection = window.getSelection();
         selection.removeAllRanges();
@@ -94,7 +109,9 @@ document.addEventListener('DOMContentLoaded', () => {
             alert('Failed to copy signature. Please select and copy manually.');
         }
 
+        // Clean up
         selection.removeAllRanges();
+        document.body.removeChild(clone);
     });
 
     // Initial update
