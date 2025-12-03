@@ -83,9 +83,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         // We need to append the clone to the document to select it
-        clone.style.position = 'absolute';
-        clone.style.left = '-9999px';
-        document.body.appendChild(clone);
+        // Wrap in a white container to prevent body background color (light blue) from being copied
+        const wrapper = document.createElement('div');
+        wrapper.style.position = 'absolute';
+        wrapper.style.left = '-9999px';
+        wrapper.style.backgroundColor = '#ffffff';
+        wrapper.appendChild(clone);
+        document.body.appendChild(wrapper);
 
         const range = document.createRange();
         range.selectNode(clone);
@@ -111,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Clean up
         selection.removeAllRanges();
-        document.body.removeChild(clone);
+        document.body.removeChild(wrapper);
     });
 
     // Initial update
