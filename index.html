@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Signature Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Email Signature Generator</h1>
+            <p>Customize your professional signature below.</p>
+        </header>
+
+        <main>
+            <section class="configuration-panel">
+                <h2>Configuration</h2>
+                <form id="signature-form">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="e.g. John Doe" value="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobTitle">Job Title</label>
+                        <input type="text" id="jobTitle" placeholder="e.g. Software Engineer" value="Software Engineer">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="e.g. john.doe@company.com"
+                            value="john.doe@company.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="e.g. +1 234 567 890" value="+1 234 567 890">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="linkedin">LinkedIn Profile URL</label>
+                        <input type="url" id="linkedin" placeholder="https://linkedin.com/in/..."
+                            value="https://linkedin.com/in/johndoe">
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="customLinkOptIn">
+                        <label for="customLinkOptIn">Include Custom Link</label>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customLinkTitle">Custom Link Title</label>
+                            <input type="text" id="customLinkTitle" placeholder="e.g. Book a meeting"
+                                value="Book a meeting">
+                        </div>
+                        <div class="form-group">
+                            <label for="customLinkUrl">Custom Link URL</label>
+                            <input type="url" id="customLinkUrl" placeholder="https://..."
+                                value="https://calendly.com/johndoe">
+                        </div>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="bannerOptIn">
+                        <label for="bannerOptIn">Include Promotional Banner</label>
+                    </div>
+                </form>
+            </section>
+
+            <section class="preview-panel">
+                <div class="preview-header">
+                    <h2>Preview</h2>
+                    <button id="copyBtn" class="btn-primary">Copy Signature</button>
+                </div>
+
+                <div class="signature-wrapper">
+                    <!-- This is the container we will copy -->
+                    <div id="signature-content"
+                        style="font-family: Arial, Helvetica, sans-serif; color: #333; line-height: 1.5; font-size: 14px;">
+                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                            <tr>
+                                <td style="padding-top: 10px; padding-bottom: 10px; padding-left: 20px;">
+                                    <img src="./img/grafanalabs.png" alt="Grafana Labs"
+                                        style="max-height: 30px; display: block;">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 20px; vertical-align: top;">
+                                    <div style="font-size: 18px; font-weight: 700; color: #111; margin-bottom: 4px;"
+                                        id="sig-name">John Doe</div>
+                                    <div style="font-size: 14px; color: #666; margin-bottom: 12px;" id="sig-job">
+                                        Software Engineer</div>
+
+                                    <div>
+                                        <a href="mailto:john.doe@company.com" style="color: #4285f4;"
+                                            id="sig-email">john.doe@company.com</a>
+                                        <span style="color: #ccc; margin: 0 5px;">|</span>
+                                        <a href="tel:+1234567890" style="color: #4285f4;" id="sig-phone">+1 234 567
+                                            890</a>
+                                    </div>
+                                    <div>
+                                        <a href="https://linkedin.com/in/johndoe" style="color: #4285f4;"
+                                            id="sig-linkedin">LinkedIn</a>
+                                        <span style="color: #ccc; margin: 0 5px;">|</span>
+                                        <a href="https://grafana.com" style="color: #4285f4;">grafana.com</a>
+                                    </div>
+                                    <div>
+                                        <a href="https://grafana.com" style="color: #4285f4;" id="sig-customLink">Book a
+                                            meeting</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Gartner Section -->
+                        <div id="sig-banner"
+                            style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px; display: none;">
+                            <a href="https://grafana.com/resources/grafana-observability-platforms-gartner-magic-quadrant-2025/
+" style="text-decoration: none; display: block;">
+                                <img src="https://grafana.com/media/images/gartner-email-sig-2025-2x.png"
+                                    alt="Gartner Magic Quadrant"
+                                    style="max-width: 100%; height: auto; border-radius: 4px; display: block;">
+                            </a>
+                            <a href="https://grafana.com/resources/grafana-observability-platforms-gartner-magic-quadrant-2025/"
+                                style="color: #4285f4; font-weight: 700;">Read the full report</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instructions">
+                    <h3>How to use in Gmail</h3>
+                    <ol>
+                        <li>Click the <strong>Copy Signature</strong> button above.</li>
+                        <li>Open Gmail and go to <strong>Settings > See all settings</strong>.</li>
+                        <li>Scroll down to the <strong>Signature</strong> section.</li>
+                        <li>Create a new signature or edit an existing one.</li>
+                        <li>Paste (Ctrl+V or Cmd+V) into the signature box.</li>
+                        <li>Scroll to the bottom and click <strong>Save Changes</strong>.</li>
+                    </ol>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
