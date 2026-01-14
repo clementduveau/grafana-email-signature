@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
         customLinkOptIn: document.getElementById('customLinkOptIn'),
         customLinkTitle: document.getElementById('customLinkTitle'),
         customLinkUrl: document.getElementById('customLinkUrl'),
-        bannerOptIn: document.getElementById('bannerOptIn'),
+        bannerType: document.getElementById('bannerType'),
     };
 
     // Output elements
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
         linkedin: document.getElementById('sig-linkedin'),
         customLink: document.getElementById('sig-customLink'),
         avatar: document.getElementById('sig-avatar'),
-        banner: document.getElementById('sig-banner')
+        banner: null
     };
 
     // Update function
@@ -53,11 +53,21 @@ document.addEventListener('DOMContentLoaded', () => {
             outputs.customLink.href = '#';
         }
 
-        // Banner
-        if (inputs.bannerOptIn.checked) {
-            outputs.banner.style.display = 'block';
-        } else {
-            outputs.banner.style.display = 'none';
+        // Banner handling
+        const bannerContainer = document.getElementById('banner-container');
+        const allBanners = bannerContainer.querySelectorAll('.banner-item');
+        
+        // Hide all banners first
+        allBanners.forEach(banner => {
+            banner.style.display = 'none';
+        });
+        
+        // Show the selected banner (if not "none")
+        if (inputs.bannerType.value !== 'none') {
+            const selectedBanner = bannerContainer.querySelector(`[data-banner-type="${inputs.bannerType.value}"]`);
+            if (selectedBanner) {
+                selectedBanner.style.display = 'block';
+            }
         }
     }
 

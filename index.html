@@ -33,12 +33,13 @@
                     <div class="form-group">
                         <label for="email">Email Address</label>
                         <input type="email" id="email" placeholder="e.g. john.doe@company.com"
-                            value="john.doe@company.com">
+                            value="john.doe@company.com" autocomplete="email">
                     </div>
 
                     <div class="form-group">
                         <label for="phone">Phone Number</label>
-                        <input type="tel" id="phone" placeholder="e.g. +1 234 567 890" value="+1 234 567 890">
+                        <input type="tel" id="phone" placeholder="e.g. +1 234 567 890" value="+1 234 567 890"
+                            autocomplete="tel">
                     </div>
 
                     <div class="form-group">
@@ -65,9 +66,13 @@
                         </div>
                     </div>
 
-                    <div class="form-group checkbox-group">
-                        <input type="checkbox" id="bannerOptIn">
-                        <label for="bannerOptIn">Include Promotional Banner</label>
+                    <div class="form-group">
+                        <label for="bannerType">Banner</label>
+                        <select id="bannerType">
+                            <option value="none" selected>No Banner</option>
+                            <option value="gartner">Gartner 2025</option>
+                            <option value="ocr-amsterdam">OCR Amsterdam</option>
+                        </select>
                     </div>
                 </form>
             </section>
@@ -121,17 +126,30 @@
                             </tr>
                         </table>
 
-                        <!-- Gartner Section -->
-                        <div id="sig-banner"
-                            style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px; display: none;">
-                            <a href="https://grafana.com/resources/grafana-observability-platforms-gartner-magic-quadrant-2025/
-" style="text-decoration: none; display: block;">
-                                <img src="https://grafana.com/media/images/gartner-email-sig-2025-2x.png"
-                                    alt="Gartner Magic Quadrant"
-                                    style="max-width: 100%; height: auto; border-radius: 4px; display: block;">
-                            </a>
-                            <a href="https://grafana.com/resources/grafana-observability-platforms-gartner-magic-quadrant-2025/"
-                                style="color: #4285f4; font-weight: 700;">Read the full report</a>
+
+                        <!--Banner section -->
+                        <div id="banner-container" data-banner="none">
+                            <!-- Gartner 2025 -->
+                            <div class="banner-item" data-banner-type="gartner" style="display: none;">
+                                <a href="https://grafana.com/resources/grafana-observability-platforms-gartner-magic-quadrant-2025/
+        " style="text-decoration: none; display: block;">
+                                    <img src="https://grafana.com/media/images/gartner-email-sig-2025-2x.png"
+                                        alt="Gartner Magic Quadrant"
+                                        style="max-width: 100%; height: auto; border-radius: 4px; display: block;">
+                                </a>
+                                <a href="https://grafana.com/resources/grafana-observability-platforms-gartner-magic-quadrant-2025/"
+                                    style="color: #4285f4; font-weight: 700;">Read the full report</a>
+                            </div>
+                            <!-- OCR Amsterdam 2026 -->
+                            <div class="banner-item" data-banner-type="ocr-amsterdam" style="display: none;">
+                                <a href="https://grafana.com/events/observabilitycon-on-the-road/2026/amsterdam/"
+                                    style="text-decoration: none; display: block;">
+                                    <img src="./img/ocr26-amsterdam.jpg" alt="OCR Amsterdam"
+                                        style="max-width: 100%; height: auto; border-radius: 4px; display: block;">
+                                </a>
+                                <a href="https://grafana.com/events/observabilitycon-on-the-road/2026/amsterdam/"
+                                    style="color: #4285f4; font-weight: 700;">Buy your ticket</a>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -94,6 +94,7 @@ label {
     color: var(--text-main);
 }
 
+select,
 input[type="text"],
 input[type="email"],
 input[type="tel"],
@@ -107,6 +108,7 @@ input[type="url"] {
     transition: all 0.2s;
 }
 
+select:focus,
 input[type="text"]:focus,
 input[type="email"]:focus,
 input[type="tel"]:focus,
@@ -199,4 +201,10 @@ input[type="url"]:focus {
 .instructions li {
     margin-bottom: 0.5rem;
     font-size: 0.95rem;
+}
+
+.banner-item {
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
 }
